@@ -60,6 +60,7 @@ server.post("/register", async (request, response) => {
   try {
     const hashedPassword = await bcrypt.hash(password, 10);
     const newUser = new User({ username, password: hashedPassword });
+    await newUser.save();
     response
       .status(200)
       .send({ message: `User ${username} has been created!` });
